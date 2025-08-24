@@ -1,0 +1,300 @@
+﻿@model Torneio_dos_Gladiadores.Models.HomeModel
+
+<div class="row row-gestao">
+    <div class="col-12 col-headers">
+        <h2 class="tournment-number">TORNEIO DOS GLADIADORES @(Model.CUP_ID == 0 ? "I" : Model.CUP_ID)</h2>
+        <hr />
+    </div>
+    <div class="col-12">
+        <div class="section winner-section">
+            <div class="title">Upper Bracket</div>
+            <div class="bracket winner-bracket">
+                <!-- Round 1 -->
+                <div class="column winner-column-1">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "W1" || x.POSITION == "W2" || x.POSITION == "W3" || x.POSITION == "W4" || x.POSITION == "W5" || x.POSITION == "W6" || x.POSITION == "W7" || x.POSITION == "W8"))
+                    {
+                        for (int i = 1; i <= 8; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"W{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="W@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="W@(i)" class="team-box c-default">W@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-position="W1" class="team-box c-default">W1</div>
+                        <div data-position="W2" class="team-box c-default">W2</div>
+                        <div data-position="W3" class="team-box c-default">W3</div>
+                        <div data-position="W4" class="team-box c-default">W4</div>
+                        <div data-position="W5" class="team-box c-default">W5</div>
+                        <div data-position="W6" class="team-box c-default">W6</div>
+                        <div data-position="W7" class="team-box c-default">W7</div>
+                        <div data-position="W8" class="team-box c-default">W8</div>
+                    }
+                </div>
+                <!-- Round 2 -->
+                <div class="column winner-column-2 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "W9" || x.POSITION == "W10" || x.POSITION == "W11" || x.POSITION == "W12"))
+                    {
+                        for (int i = 9; i <= 12; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"W{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="W@(i)" data-loser="L@(i == 9 ? 2 : i == 10 ? 1 : i == 11 ? 4 : i == 12 ? 3 : 1)" data-winner="W@(i)" data-team1="W@(i == 9 ? 1 : i == 10 ? 3 : i == 11 ? 5 : i == 12 ? 7 : 1)" data-team2="W@(i == 9 ? 2 : i == 10 ? 4 : i == 11 ? 6 : i == 12 ? 8 : 2)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="W@(i)" data-loser="L@(i == 9 ? 2 : i == 10 ? 1 : i == 11 ? 4 : i == 12 ? 3 : 1)" data-winner="W@(i)" data-team1="W@(i == 9 ? 1 : i == 10 ? 3 : i == 11 ? 5 : i == 12 ? 7 : 1)" data-team2="W@(i == 9 ? 2 : i == 10 ? 4 : i == 11 ? 6 : i == 12 ? 8 : 2)" class="team-box c-default">W@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-loser="L2" data-winner="W9" data-team1="W1" data-team2="W2" data-position="W9" class="team-box c-default">W9</div>
+                        <div data-loser="L1" data-winner="W10" data-team1="W3" data-team2="W4" data-position="W10" class="team-box c-default">W10</div>
+                        <div data-loser="L4" data-winner="W11" data-team1="W5" data-team2="W6" data-position="W11" class="team-box c-default">W11</div>
+                        <div data-loser="L3" data-winner="W12" data-team1="W7" data-team2="W8" data-position="W12" class="team-box c-default">W12</div>
+                    }
+                </div>
+                <!-- Round 3 -->
+                <div class="column winner-column-3 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "W13" || x.POSITION == "W14"))
+                    {
+                        for (int i = 13; i <= 14; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"W{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="W@(i)" data-loser="L@(i == 13 ? 7 : i == 14 ? 5 : 5)" data-winner="W@(i)" data-team1="W@(i == 13 ? 9 : i == 14 ? 11 : 9)" data-team2="W@(i == 13 ? 10 : i == 14 ? 12 : 10)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="W@(i)" data-loser="L@(i == 13 ? 7 : i == 14 ? 5 : 5)" data-winner="W@(i)" data-team1="W@(i == 13 ? 9 : i == 14 ? 11 : 9)" data-team2="W@(i == 13 ? 10 : i == 14 ? 12 : 10)" class="team-box c-default">W@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-loser="L7" data-winner="W13" data-team1="W9" data-team2="W10" data-position="W13" class="team-box c-default">W13</div>
+                        <div data-loser="L5" data-winner="W14" data-team1="W11" data-team2="W12" data-position="W14" class="team-box c-default">W14</div>
+                    }
+                </div>
+                <!-- Final -->
+                <div class="column winner-column-4 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "W15"))
+                    {
+                        for (int i = 15; i <= 15; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"W{i}");
+
+                            if (item != null)
+                            {
+                                <div data-loser="L11" data-position="W@(i)" data-final="F1" data-winner="W15" data-team1="W13" data-team2="W14" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-loser="L11" data-position="W@(i)" data-final="F1" data-winner="W15" data-team1="W13" data-team2="W14" class="team-box c-default">W@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="W15" data-loser="L11" data-team1="W13" data-team2="W14" data-final="F1" data-position="W15" class="team-box c-default">W15</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="section loser-section">
+            <div class="title">Losers Bracket</div>
+            <div class="bracket loser-bracket">
+                <!-- Losers Round 1 -->
+                <div class="column loser-column-1">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "L1" || x.POSITION == "L2" || x.POSITION == "L3" || x.POSITION == "L4"))
+                    {
+                        for (int i = 1; i <= 4; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"L{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">L@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="L1" data-position="L1" class="team-box c-default">L1</div>
+                        <div data-winner="L2" data-position="L2" class="team-box c-default">L2</div>
+                        <div data-winner="L3" data-position="L3" class="team-box c-default">L3</div>
+                        <div data-winner="L4" data-position="L4" class="team-box c-default">L4</div>
+                    }
+                </div>
+                <!-- Losers Round 2 -->
+                <div class="column loser-column-2 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "L5" || x.POSITION == "L6" || x.POSITION == "L7" || x.POSITION == "L8"))
+                    {
+                        for (int i = 5; i <= 8; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"L{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="L@(i)" data-team1="@(i == 6 ? "L1" : i == 8 ? "L3" : null)" data-team2="@(i == 6 ? "L2" : i == 8 ? "L4" : null)" data-winner="L@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="L@(i)" data-team1="@(i == 6 ? "L1" : i == 8 ? "L3" : null)" data-team2="@(i == 6 ? "L2" : i == 8 ? "L4" : null)" data-winner="L@(i)" class="team-box c-default">L@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="L5" data-position="L5" class="team-box c-default">L5</div>
+                        <div data-winner="L6" data-team1="L1" data-team2="L2" data-position="L6" class="team-box c-default">L6</div>
+                        <div data-winner="L7" data-position="L7" class="team-box c-default">L7</div>
+                        <div data-winner="L8" data-team1="L3" data-team2="L4" data-position="L8" class="team-box c-default">L8</div>
+                    }
+                </div>
+                <!-- Losers Round 3 -->
+                <div class="column loser-column-3 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "L9" || x.POSITION == "L10"))
+                    {
+                        for (int i = 9; i <= 10; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"L{i}");
+
+                            if (item != null)
+                            {
+                                <div data-team1="@(i == 9 ? "L5" : i == 10 ? "L7" : null)" data-team2="@(i == 9 ? "L6" : i == 10 ? "L8" : null)" data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-team1="@(i == 9 ? "L5" : i == 10 ? "L7" : null)" data-team2="@(i == 9 ? "L6" : i == 10 ? "L8" : null)" data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">L@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="L9" data-team1="L5" data-team2="L6" data-position="L9" class="team-box c-default">L9</div>
+                        <div data-winner="L10" data-team1="L7" data-team2="L8" data-position="L10" class="team-box c-default">L10</div>
+                    }
+                </div>
+                <!-- Losers Final -->
+                <div class="column loser-column-4 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "L11" || x.POSITION == "L12"))
+                    {
+                        for (int i = 11; i <= 12; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"L{i}");
+
+                            if (item != null)
+                            {
+                                <div data-team1="@(i == 12 ? "L9" : null)" data-team2="@(i == 12 ? "L10" : null)" data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-team1="@(i == 12 ? "L9" : null)" data-team2="@(i == 12 ? "L10" : null)" data-position="L@(i)" data-winner="L@(i)" class="team-box c-default">L@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="L13" data-position="L11" class="team-box c-default">L11</div>
+                        <div data-team1="L9" data-team2="L10" data-winner="L12" data-position="L12" class="team-box c-default">L12</div>
+                    }
+                </div>
+                <!-- Losers Winner -->
+                <div class="column loser-column-5 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "L13"))
+                    {
+                        for (int i = 13; i <= 13; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"L{i}");
+
+                            if (item != null)
+                            {
+                                <div data-team1="L11" data-team2="L12" data-final="F2" data-position="L@(i)" data-winner="F@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-team1="L11" data-team2="L12" data-final="F2" data-position="L@(i)" data-winner="F@(i)" class="team-box c-default">L@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-team1="L11" data-team2="L12" data-final="F2" data-winner="L13" data-position="L13" class="team-box c-default">L13</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="section final-section">
+            <div class="title">Grande Final</div>
+            <div class="bracket bracket-final">
+                <!-- Final Round 1 -->
+                <div class="column final-column-1">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "F1" || x.POSITION == "F2"))
+                    {
+                        for (int i = 1; i <= 2; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"F{i}");
+
+                            if (item != null)
+                            {
+                                <div data-position="F@(i)" data-winner="F@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-position="F@(i)" data-winner="F@(i)" class="team-box c-default">F@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-winner="F1" data-position="F1" class="team-box c-default">F1</div>
+                        <div data-winner="F2" data-position="F2" class="team-box c-default">F2</div>
+                    }
+                </div>
+                <!-- Final Round 2 -->
+                <div class="column final-column-2 position-relative">
+                    @if (Model.BracketLists != null && Model.BracketLists.Count > 0 && Model.BracketLists.Any(x => x.POSITION == "F3"))
+                    {
+                        for (int i = 3; i <= 3; i++)
+                        {
+                            var item = Model.BracketLists.FirstOrDefault(x => x.POSITION == $"F{i}");
+
+                            if (item != null)
+                            {
+                                <div data-final="F3" data-team1="F1" data-team2="F2" data-position="F@(i)" class="team-box c-default">@item.TEAM_TAG</div>
+                            }
+                            else
+                            {
+                                <div data-final="F3" data-team1="F1" data-team2="F2" data-position="F@(i)" class="team-box c-default">F@(i)</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <div data-final="F3" data-team1="F1" data-team2="F2" data-position="F3" class="team-box c-default">F3</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

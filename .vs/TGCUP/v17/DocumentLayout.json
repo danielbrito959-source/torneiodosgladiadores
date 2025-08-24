@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Kamus\\TGCUP\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|d:\\kamus\\tgcup\\torneiogladiadores\\wwwroot\\js\\home\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D3C6F606-137D-4FA0-B678-0BF804DBE414}|TorneioGladiadores\\TorneioGladiadores.csproj|solutionrelative:torneiogladiadores\\wwwroot\\js\\home\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "TorneioGladiadores\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-16T14:51:52.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "TorneioGladiadores\\Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-16T14:50:08.406Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "dashboard.js",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\wwwroot\\js\\Home\\dashboard.js",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\wwwroot\\js\\Home\\dashboard.js",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\wwwroot\\js\\Home\\dashboard.js",
+              "RelativeToolTip": "TorneioGladiadores\\wwwroot\\js\\Home\\dashboard.js",
+              "ViewState": "AgIAAF0AAAAAAAAAAAApwP8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-10T11:25:06.072Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "TorneioGladiadores\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-09T14:39:16.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TorneioGladiadores\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAApwE4AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-16T14:52:21.641Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "TorneioGladiadores\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Kamus\\TGCUP\\TorneioGladiadores\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "TorneioGladiadores\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-09T14:39:18.545Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

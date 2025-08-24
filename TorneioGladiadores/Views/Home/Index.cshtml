@@ -1,0 +1,40 @@
+﻿<div class="row">
+    @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Mod"))
+    {
+        <div class="col-3">
+            <a class="card card-dashboard" href="@Url.Action("Dashboard", "Home")">
+                <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                    <p class="title-card-dashboard ">Dashboard</p>
+                </div>
+            </a>
+        </div>
+    }
+    <div class="col-3">
+        <a class="card card-dashboard" href="@Url.Action("Formulario", "Home")">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                <p class="title-card-dashboard ">Inscrições</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-3">
+        <a class="card card-dashboard" href="@Url.Action("TorneioBracket", "Home")">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                <p class="title-card-dashboard ">Bracket</p>
+            </div>
+        </a>
+    </div>
+    @* <div class="col-3">
+        <a class="card card-dashboard" href="@Url.Action("HallFame", "Home")">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                <p class="title-card-dashboard ">Hall Of Fame</p>
+            </div>
+        </a>
+    </div> *@
+    <div class="col-3">
+        <a class="card card-dashboard" href="@Url.Action("Regulamento", "Home")">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                <p class="title-card-dashboard ">Regulamento</p>
+            </div>
+        </a>
+    </div>
+</div>

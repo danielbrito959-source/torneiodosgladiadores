@@ -1,0 +1,863 @@
+@font-face {
+    font-family: 'TG-Regular';
+    src: url("/fonts/Roboto/Roboto-Regular.ttf");
+    src: url("/fonts/Roboto/Roboto-Regular.ttf") format("embedded-opentype"), url("/fonts/Roboto/Roboto-Regular.ttf") format("woff2"), url("/fonts/Roboto/Roboto-Regular.ttf") format("woff"), url("/fonts/Roboto/Roboto-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TG-Bold';
+    src: url("/fonts/Roboto/Roboto-Bold.ttf");
+    src: url("/fonts/Roboto/Roboto-Bold.ttf") format("embedded-opentype"), url("/fonts/Roboto/Roboto-Bold.ttf") format("woff2"), url("/fonts/Roboto/Roboto-Bold.ttf") format("woff"), url("/fonts/Roboto/Roboto-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    overflow-x: hidden !important;
+    height: 100%;
+}
+
+body {
+    overflow-x: hidden !important;
+    height: 100%;
+}
+
+.row-view {
+    padding-top: 60px !important;
+    max-width: 1100px;
+    margin: auto !important;
+}
+
+.col-sidebar {
+    width: 300px;
+    position: absolute;
+    height: 100%;
+    background-color: black;
+}
+
+.col-view {
+    margin-left: 300px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden !important;
+    padding: 0px;
+}
+
+.row-img {
+    padding-top: 15px;
+}
+
+    .row-img img {
+        height: 180px;
+        object-fit: contain;
+    }
+
+.link-sidebar {
+    color: white;
+    font-family: TG-Regular;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+    .link-sidebar:hover {
+        color: white;
+    }
+
+.ul-sidebar {
+    margin-top: 30px;
+}
+
+.card-dashboard {
+    width: 235px !important;
+    height: 220px !important;
+    border-radius: 30px !important;
+    text-align: center !important;
+    padding: 15px;
+    border: none;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.07) !important;
+    margin: 0px !important;
+    background-color: black;
+    text-decoration: none !important;
+    margin-bottom: 35px !important;
+}
+
+.title-card-dashboard {
+    color: #ffffff;
+    font-family: TG-Regular;
+    text-decoration: none;
+    font-size: 20px;
+    margin: 0px !important;
+}
+
+.card:not(.card-dashboard) {
+    border: none !important;
+    background-clip: unset !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.07) !important;
+    max-width: 985px !important;
+    border-radius: 30px !important;
+    margin: auto !important;
+    margin-bottom: 60px !important;
+    border-radius: 30px !important;
+    background-color: black;
+}
+
+    .card:not(.card-dashboard) .tab-card {
+        padding: 30px 30px 0px 30px;
+    }
+
+        .card:not(.card-dashboard) .tab-card .card-title {
+            color: white;
+            text-align: center;
+            font-family: TG-Bold;
+            text-transform: uppercase;
+            font-size: 30px;
+        }
+
+.hr-card {
+    height: 1px;
+    color: #fff;
+    opacity: 100%;
+    width: 90%;
+    margin: auto !important;
+    margin-top: 15px !important;
+}
+
+.label-form {
+    color: white;
+    margin-bottom: 5px !important;
+}
+
+.input-form {
+    width: 100% !important;
+    padding-left: 8px;
+}
+
+    .input-form::placeholder {
+        color: black;
+        font-family: TG-Regular;
+    }
+
+.card-body {
+    margin-top: 20px;
+    padding: 0px 50px;
+}
+
+    .card-body form > .row {
+        margin-bottom: 30px;
+    }
+
+.row-legenda p {
+    color: white;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.btn-submit {
+    color: white;
+    float: right;
+    border: 1px solid white;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    transition: all 0.8s;
+    width: 100px;
+}
+
+    .btn-submit:hover {
+        color: black;
+        background-color: white;
+    }
+
+.select-form {
+    text-decoration: none;
+    font-family: TG-Regular;
+    color: black;
+    background-color: white;
+    width: 100%;
+    display: inline-block;
+    height: 30px;
+    border-radius: 2px;
+    padding-left: 10px;
+    padding-top: 2px;
+    cursor: pointer;
+}
+
+    .select-form:hover {
+        color: black;
+    }
+
+.div-label-form i {
+    position: absolute;
+    right: 5px;
+    top: 6px;
+    pointer-events: none !important;
+}
+
+.div-label-form .options-form {
+    background-color: white;
+    position: absolute;
+    top: 29px;
+    height: auto;
+    overflow-y: auto;
+    max-height: 170px;
+    width: 100%;
+    z-index: 1;
+}
+
+    .div-label-form .options-form .option-form {
+        color: black;
+        font-family: TG-Regular;
+        text-decoration: none;
+        width: 100%;
+        display: inline-block;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+        .div-label-form .options-form .option-form:hover {
+            background-color: #ece0e0;
+        }
+
+label.error {
+    color: white;
+}
+
+.ul-sidebar li {
+    cursor: pointer;
+}
+
+.pdf-container {
+    width: 100%;
+    height: 100vh;
+    border: none;
+}
+
+#removeInscricao .modal-content {
+    background-color: black;
+    border-radius: 15px;
+    padding: 20px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+#removeInscricao .modal-dialog {
+    border-radius: 15px;
+}
+
+#removeInscricao .modal-title {
+    color: white;
+    text-align: center;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+#removeInscricao .modal-body p {
+    color: white;
+    font-family: TG-Regular;
+    margin-bottom: 0px;
+}
+
+#removeInscricao .modal-header {
+    border: none;
+    padding-bottom: 0px;
+}
+
+#removeInscricao .modal-footer {
+    border: none;
+}
+
+#removeInscricao .close {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    height: auto;
+}
+
+    #removeInscricao .close span {
+        padding-bottom: 10px !important;
+        display: inline-block;
+    }
+
+table tr {
+    vertical-align: middle;
+}
+
+table tr td i {
+    cursor: pointer;
+}
+
+.add-team {
+    color: white;
+    font-family: TG-Bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.add-team:hover {
+    color: white;
+}
+
+.total-teams {
+    color: white;
+    font-family: TG-Regular;
+    text-align: right;
+}
+
+.bracket {
+    display: flex;
+    gap: 40px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.team-box {
+    background: white;
+    border: 2px solid black;
+    padding: 10px 20px;
+    border-radius: 6px;
+    width: 160px;
+    text-align: center;
+    cursor: pointer;
+}
+
+    .team-box.winner {
+        border: 2px solid #00d76e;
+    }
+
+    .team-box.loser {
+        border: 2px solid #d01a1a;
+    }
+
+.title {
+    color: black;
+    margin: 10px 0 15px;
+    font-family: TG-Regular;
+    font-size: 22px;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.winner {
+    color: #00d76e;
+    font-weight: bold;
+    font-family: TG-Regular;
+}
+
+.loser {
+    color: #d01a1a;
+    font-family: TG-Regular;
+}
+
+.title-role {
+    color: white;
+    font-family: TG-Bold;
+}
+
+.team-number {
+    color: white;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.col-role {
+    margin-bottom: 20px;
+}
+
+.remover-role {
+    color: white;
+    margin-bottom: 7px;
+    cursor: pointer;
+}
+
+.card-body.team-builder {
+    padding-bottom: 30px !important;
+    max-height: 585px;
+    overflow-y: auto;
+}
+
+.hr-team {
+    width: 100%;
+    margin-bottom: 47px !important;
+    color: #fff;
+    opacity: 100%;
+    height: 1px;
+    margin-top: 15px !important;
+}
+
+.no-select {
+    pointer-events: none !important;
+}
+
+input[type=text] {
+    font-family: TG-Regular;
+}
+
+.tag-symbol {
+    position: absolute;
+    top: 28px;
+    font-size: 20px;
+    left: 17px;
+}
+
+[name=TAG] {
+    padding-left: 15px;
+}
+
+.round-2-w {
+    margin-bottom: 68px;
+}
+
+.winner-column-2 {
+    padding-top: 34px;
+}
+
+.winner-column-3 {
+    padding-top: 102px;
+}
+
+.round-3-w {
+    margin-bottom: 204px;
+}
+
+.winner-column-4 {
+    padding-top: 238px;
+}
+
+.winner-section {
+    max-height: 575px !important;
+}
+
+.loser-column-3 {
+    padding-top: 34px;
+}
+
+.round-3-l {
+    margin-bottom: 68px;
+}
+
+.loser-column-4 {
+    padding-top: 34px;
+}
+
+.round-4-l {
+    margin-bottom: 68px;
+}
+
+.loser-column-5 {
+    padding-top: 102px;
+}
+
+.final-column {
+    padding-top: 34px;
+}
+
+.c-default {
+    cursor: default !important;
+}
+
+.add-team-bracket {
+    text-decoration: none;
+    color: black;
+    font-weight: normal !important;
+    width: 100%;
+    display: inline-block;
+    border-top: 1px solid black;
+    padding-top: 7px;
+    padding-bottom: 9px;
+    background-color: white;
+}
+
+    .add-team-bracket:hover {
+        color: black;
+        background-color: #ffeaea;
+    }
+
+.append-team {
+    margin-top: 10px;
+    position: absolute;
+    width: 100%;
+    transform: translate(-22px, 0px);
+    border: 2px solid black;
+    border-top: 0px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.select-team.open {
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.final-column-2 {
+    padding-top: 34px;
+}
+
+.bracket.bracket-final {
+    margin-bottom: 100px;
+}
+
+.add-tournment {
+    float: right;
+    background-color: black;
+    color: white;
+    font-family: TG-Bold;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+    .add-tournment:hover {
+        background-color: transparent;
+        border: 1px solid black;
+        color: black;
+        transition: all 0.5s;
+    }
+
+    .header-inline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+.hr-gestao {
+    margin-top: 20px;
+}
+
+.label-cup {
+    position: absolute;
+    top: -25px;
+    padding-left: 4px;
+} 
+
+.cup-name {
+    padding: 5px 0px 5px 10px;
+    width: 100%;
+}
+
+.row-gestao {
+    margin-bottom: 20px;
+}
+
+.col-gestao-table {
+    max-height: 500px;
+    overflow: auto;
+}
+
+.div-label-form.position-relative {
+    margin-top: 0px;
+}
+
+.row-gestao .winner-column-2 .team-box {
+    margin-bottom: 68px;
+}
+
+.row-gestao .winner-column-3 .team-box {
+    margin-bottom: 204px;
+}
+
+.row-gestao .loser-column-3 .team-box {
+    margin-bottom: 68px;
+}
+
+.row-gestao .loser-column-4 .team-box {
+    margin-bottom: 68px;
+}
+
+.cup-settings {
+    margin-top: 20px;
+}
+
+.div-switch-gestao {
+    border: 1px solid #ccc;
+    height: 22px;
+    border-radius: 25px;
+    width: 50px;
+    margin-top: 9px;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.switch-gestao {
+    background-color: white;
+    height: 18px;
+    width: 18px;
+    border-radius: 20px;
+    right: 0px;
+    position: absolute;
+    left: 41px;
+    top: 11px;
+    transition: left 0.3s;
+}
+
+.div-switch-gestao.on {
+    background-color: black;
+    transition: background-color 0.3s;
+}
+
+    .div-switch-gestao.on .switch-gestao {
+        left: 15px;
+        transition: left 0.3s;
+    }
+
+.terminar-torneio {
+    color: white;
+    float: right;
+    border: 2px solid #e60101;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    background-color: #e60101;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .terminar-torneio:hover {
+        color: #e60101;
+        background-color: transparent !important;
+        transition: all 0.3s;
+    }
+
+#removeTorneio .modal-content {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+#removeTorneio .modal-header, #removeTorneio .modal-header, #removeTorneio .modal-footer {
+    border: none;
+}
+
+.btn-remove-torneio {
+    color: rgb(230, 1, 1);
+    float: right;
+    border: 2px solid rgb(230, 1, 1);
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    transition: all 0.5s;
+    width: 106px;
+}
+
+.btn-remove-torneio:hover {
+    color: white;
+    background-color: rgb(230, 1, 1);
+    transition: all 0.5s;
+}
+
+#removeTorneio .close {
+    background-color: transparent;
+    border: none;
+    color: black;
+    font-size: 30px;
+    height: auto;
+}
+
+    #removeTorneio .close span {
+        padding-bottom: 10px !important;
+        display: inline-block;
+    }
+
+#removeTorneio .modal-title {
+    color: black;
+    text-align: center;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+#removeTorneio .modal-body p {
+    color: black;
+    font-family: TG-Regular;
+    margin-bottom: 0px;
+}
+
+.btn-mvp {
+    border: 1px solid black;
+    width: 100%;
+}
+
+    .btn-mvp.open {
+        border-bottom-left-radius: 0px !important;
+        border-bottom-right-radius: 0px !important;
+    }
+
+.label-mvp {
+    left: 69px;
+}
+
+.btn-mvp:focus {
+    box-shadow: none !important;
+}
+
+.btn-mvp:focus-visible {
+    outline: none !important;
+}
+
+.mvp-dropdown {
+    border: 1px solid black;
+    border-radius: 5px;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    position: absolute;
+    width: 155.333px;
+    background-color: white;
+    cursor: pointer;
+    display: none;
+    top: 37px;
+    z-index: 1;
+}
+
+.mvp-dropdown.open {
+    display: block;
+}
+
+.select-mvp {
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    font-family: TG-Regular;
+    width: 100%;
+    display: block;
+    padding: 0px;
+    padding-left: 7px;
+    height: 30px;
+    padding-top: 5px;
+}
+
+    .select-mvp:hover {
+        color: black;
+        background-color: #eee;
+    }
+
+.login-card {
+    width: 400px;
+}
+
+.login-title {
+    color: white;
+    font-family: TG-Bold;
+    text-transform: uppercase;
+    text-align: center;
+    padding-top: 15px;
+}
+
+.fa-twitch {
+    color: white;
+}
+
+.login-twitch {
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card-login {
+    padding: 20px;
+}
+
+.login-input {
+    width: 100%;
+    border: 2px solid white;
+    background-color: transparent;
+    color: white;
+    padding: 5px 10px;
+}
+
+.login-label {
+    color: white;
+    margin-bottom: 5px;
+}
+
+.div-login {
+    margin-bottom: 15px;
+}
+
+.login-input:focus-visible {
+    outline: none;
+}
+
+.login-input::placeholder {
+    color: white;
+}
+
+.btn-login {
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    border: 2px solid white;
+    margin-top: 15px;
+    padding: 5px 0px;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: TG-Bold;
+    transition: all 0.5s;
+    background-color: transparent;
+}
+
+.btn-login:hover {
+    color: white;
+}
+
+.btn-login:hover {
+    background-color: white;
+    color: black;
+}
+
+.twitch-geral {
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    font-family: TG-Regular;
+    font-size: 16px;
+    padding: 10px;
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.twitch-geral:hover {
+    color: white;
+}
+
+.error-inscricao {
+    color: white;
+}
+
+.logout-btn {
+    text-align: left;
+    padding: 0px;
+}
+
+.logout-btn:focus {
+    box-shadow: none !important;
+}
+
+    .logout-btn:focus-visible {
+        outline: none !important;
+    }
