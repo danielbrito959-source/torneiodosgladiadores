@@ -1,0 +1,186 @@
+﻿@model Torneio_dos_Gladiadores.Models.HomeModel
+
+<div class="container">
+    <div class="card card-form">
+        <div class="tab-card">
+            <p class="card-title">Inscrições @(!string.IsNullOrEmpty(Model?.CupName) ? Model?.CupName : null)</p>
+        </div>
+        <hr class="hr-card">
+        <div class="card-body inscricao">
+            @if (Model != null && Model.ActiveCup && Model.InscricoesOpen)
+            {
+                @if (User.Identity?.IsAuthenticated == true || Model.OnlySubs)
+                {
+                    <form id="inscricoesForm" method="POST" action="@Url.Action("PostFormulario", "Home")">
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="col-4">
+                                <p class="label-form">Rank*</p>
+                                <div class="div-label-form position-relative">
+                                    <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <div class="options-form options-rank d-none">
+                                        <a data-input="RANK" class="option-form">Iron 4</a>
+                                        <a data-input="RANK" class="option-form">Iron 3</a>
+                                        <a data-input="RANK" class="option-form">Iron 2</a>
+                                        <a data-input="RANK" class="option-form">Iron 1</a>
+                                        <a data-input="RANK" class="option-form">Bronze 4</a>
+                                        <a data-input="RANK" class="option-form">Bronze 3</a>
+                                        <a data-input="RANK" class="option-form">Bronze 2</a>
+                                        <a data-input="RANK" class="option-form">Bronze 1</a>
+                                        <a data-input="RANK" class="option-form">Silver 4</a>
+                                        <a data-input="RANK" class="option-form">Silver 3</a>
+                                        <a data-input="RANK" class="option-form">Silver 2</a>
+                                        <a data-input="RANK" class="option-form">Silver 1</a>
+                                        <a data-input="RANK" class="option-form">Gold 4</a>
+                                        <a data-input="RANK" class="option-form">Gold 3</a>
+                                        <a data-input="RANK" class="option-form">Gold 2</a>
+                                        <a data-input="RANK" class="option-form">Gold 1</a>
+                                        <a data-input="RANK" class="option-form">Platinum 4</a>
+                                        <a data-input="RANK" class="option-form">Platinum 3</a>
+                                        <a data-input="RANK" class="option-form">Platinum 2</a>
+                                        <a data-input="RANK" class="option-form">Platinum 1</a>
+                                        <a data-input="RANK" class="option-form">Emerald 4</a>
+                                        <a data-input="RANK" class="option-form">Emerald 3</a>
+                                        <a data-input="RANK" class="option-form">Emerald 2</a>
+                                        <a data-input="RANK" class="option-form">Emerald 1</a>
+                                        <a data-input="RANK" class="option-form">Diamond 4</a>
+                                        <a data-input="RANK" class="option-form">Diamond 3</a>
+                                        <a data-input="RANK" class="option-form">Diamond 2</a>
+                                        <a data-input="RANK" class="option-form">Diamond 1</a>
+                                        <a data-input="RANK" class="option-form">Master</a>
+                                        <a data-input="RANK" class="option-form">Grandmaster</a>
+                                        <a data-input="RANK" class="option-form">Challenger</a>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="RANK" name="RANK" class="input-form">
+                            </div>
+                            <div class="col-4">
+                                <p class="label-form">Main Role*</p>
+                                <div class="div-label-form position-relative">
+                                    <a class="select-form select-main_lane" data-select="main_lane">Main Role*</a>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <div class="options-form options-main_lane d-none">
+                                        <a data-input="MAIN_LANE" class="option-form">Top</a>
+                                        <a data-input="MAIN_LANE" class="option-form">Jungler</a>
+                                        <a data-input="MAIN_LANE" class="option-form">Mid</a>
+                                        <a data-input="MAIN_LANE" class="option-form">ADC</a>
+                                        <a data-input="MAIN_LANE" class="option-form">Support</a>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="MAIN_LANE" name="MAIN_LANE" class="input-form">
+                            </div>
+                            <div class="col-4">
+                                <p class="label-form">Lane Secundária**</p>
+                                <div class="div-label-form position-relative">
+                                    <a class="select-form select-sec_lane" data-select="sec_lane">Secondary Role**</a>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <div class="options-form options-sec_lane d-none">
+                                        <a data-input="SEC_LANE" class="option-form">Top</a>
+                                        <a data-input="SEC_LANE" class="option-form">Jungler</a>
+                                        <a data-input="SEC_LANE" class="option-form">Mid</a>
+                                        <a data-input="SEC_LANE" class="option-form">ADC</a>
+                                        <a data-input="SEC_LANE" class="option-form">Support</a>
+                                        <a data-input="SEC_LANE" class="option-form">Fill</a>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="SEC_LANE" name="SEC_LANE" class="input-form">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-4">
+                                <p class="label-form">Nick da Twitch*</p>
+                                <input id="TWITCH" name="TWITCH" class="input-form" placeholder="Nick da Twitch* ">
+                            </div>
+                            <div class="col-4">
+                                <div class="row">
+                                    <div class="col-7">
+                                        <p class="label-form">Nick do LoL*</p>
+                                        <input id="LOL" name="LOL" class="input-form" placeholder="Nick do LoL*">
+                                    </div>
+                                    <div class="col-5 position-relative">
+                                        <p class="label-form">Tag do LoL*</p>
+                                        <div class="tag-symbol">#</div>
+                                        <input id="TAG" name="TAG" class="input-form" maxlength="5" placeholder="LoL Tag*">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <p class="label-form">Discord Username*</p>
+                                <input id="DISCORD" name="DISCORD" class="input-form" placeholder="Discord Username*">
+                            </div>
+                        </div>
+                        <div class="row row-legenda">
+                            <div class="col-3">
+                                <p>Legenda:</p>
+                                <p>* - Campo obrigatório</p>
+                                <p>** - Pessoas Fill têm prioridade</p>
+                            </div>
+                            <div class="col-9 d-flex align-items-center justify-content-end">
+                                <button class="btn btn-submit" type="submit">Enviar</button>
+                            </div>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div>
+                        <p class="error-inscricao">Inscrições abertas só para subscritores.</p>
+                    </div>
+                }
+            }
+            else
+            {
+                @if (Model == null || !Model.ActiveCup)
+                {
+                    <h2 class="no-fame mb-5">Sem torneio a decorrer.</h2>
+                }
+                else
+                {
+                    <h2 class="no-fame mb-5">Inscrições fechadas de momento.</h2>
+                }
+            }
+        </div>
+    </div>
+    @if (Model != null && Model.ActiveCup)
+    {
+        <table class="table" id="tableInscricao">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Main Role</th>
+                    <th>Secondary Role</th>
+                    <th>League</th>
+                    <th>Twitch</th>
+                    <th>Discord</th>
+                    <th>Data de Entrada</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Inscricoes != null && Model.Inscricoes.Count > 0)
+                {
+                    foreach (var item in Model.Inscricoes)
+                    {
+                        <tr>
+                            <td>@item.RANK</td>
+                            <td>@item.MAIN_LANE</td>
+                            <td>@item.SEC_LANE</td>
+                            <td>@(item.LOL + "#" + item.TAG)</td>
+                            <td>@item.TWITCH</td>
+                            <td>@item.DISCORD</td>
+                            <td>@item.DATE_REGISTERED.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">Sem registos para este torneio.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<script src="~/js/Home/inscricao.js" type="text/javascript" asp-append-version="true"></script>

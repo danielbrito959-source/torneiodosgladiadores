@@ -1,0 +1,50 @@
+﻿@using System.Security.Claims
+@{
+    var twitchId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+}
+
+<div class="card login-card">
+    <div class="card-header">
+        <h3 class="login-title">Login</h3>
+    </div>
+    <div class="card-body mt-0 pb-2">
+        @if (User.HasClaim("Permission", "true"))
+        {
+            <div class="row card-login pt-2">
+                <form action="@Url.Action("HasPassword", "Account")" method="POST">
+                    <input type="hidden" id="loginTwitch" name="Twitch" value="@User.FindFirstValue(ClaimTypes.NameIdentifier)" />
+                    @if (!User.HasClaim("HasPass", "true"))
+                    {
+                        <div class="col-12 div-login">
+                            <label class="login-label">Username</label>
+                            <input class="login-input" type="text" id="loginUser" name="Username" placeholder="Username" />
+                        </div>
+                        <div class="col-12 div-login">
+                            <label class="login-label">Email</label>
+                            <input class="login-input" type="email" id="loginEmail" name="Email" placeholder="Email" />
+                        </div>
+                        <div class="col-12 div-login">
+                            <button type="submit" class="btn-login">Registar</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-12 div-login">
+                            <label class="login-label">Username</label>
+                            <input class="login-input" type="text" id="loginUser" name="Username" placeholder="Username" />
+                        </div>
+                        <div class="col-12 div-login">
+                            <label class="login-label">Password</label>
+                            <input class="login-input" type="password" id="loginPass" name="Password" placeholder="Password" />
+                        </div>
+                        <div class="col-12 div-login">
+                            <button type="submit" class="btn-login">Login</button>
+                        </div>
+                    }
+                </form>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="/js/Account/login.js" type="text/javascript" asp-append-version="true"></script>

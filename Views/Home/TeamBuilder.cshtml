@@ -1,0 +1,905 @@
+﻿@model Torneio_dos_Gladiadores.Models.HomeModel
+
+<div class="card">
+    <div class="tab-card">
+        <p class="card-title">Team Builder Torneio dos Gladiadores</p>
+    </div>
+    <hr class="hr-card">
+    <div class="card-body team-builder">
+        <form id="teamsForm" action="@Url.Action("PostEquipas", "Home")" method="POST">
+            @if (Model.TeamsList != null && Model.TeamsList.Count > 0)
+            {
+                foreach(var item in Model.TeamsList)
+                {
+                    <input name="[@(item.ID - 1)].TEAM" type="hidden" value="@(item.ID)">
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="team-number">@(item.ID)ª Equipa</h5>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Equipa</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-8">
+                                    <p class="label-form">Nome da Equipa*</p>
+                                    <input type="text" name="[@(item.ID - 1)].NAME" class="input-form" maxlength="300" placeholder="Nome da Equipa*" value="@item.NAME">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Tag da Equipa*</p>
+                                    <input type="text" name="[@(item.ID - 1)].TAG" class="input-form" maxlength="5" placeholder="Tag da Equipa*" value="@item.TAG">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Top Laner</div>
+                                <input class="top-role" name="[@(item.ID - 1)].TOP" type="hidden" value="@item.TOP">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@item.TOP_RANK</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Master</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Top" data-team="@(item.ID)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Top" data-team="@(item.ID)">@item.TOP_LOL</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Top-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Top-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="@item.TOP_TWITCH">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Top-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="@item.TOP_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.TOP"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Jungler</div>
+                                <input class="jungler-role" name="[@(item.ID - 1)].JUNGLER" type="hidden" value="@item.JUNGLER">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@item.JUNGLER_RANK</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Master</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Jungler" data-team="@(item.ID)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Jungler" data-team="@(item.ID)">@item.JUNGLER_LOL</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Jungler-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Jungler-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="@item.JUNGLER_TWITCH">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Jungler-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="@item.JUNGLER_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.JUNGLER"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Mid</div>
+                                <input class="mid-role" name="[@(item.ID - 1)].MID" type="hidden" value="@item.MID">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@item.MID_RANK</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Master</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Mid" data-team="@(item.ID)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Mid" data-team="@(item.ID)">@item.MID_LOL</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Mid-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Mid-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="@item.MID_TWITCH">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Mid-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="@item.MID_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.MID"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">ADC</div>
+                                <input class="adc-role" name="[@(item.ID - 1)].ADC" type="hidden" value="@item.ADC">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@item.ADC_RANK</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Iron</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Silver</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Gold</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Master</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="ADC" data-team="@(item.ID)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="ADC" data-team="@(item.ID)">@item.ADC_LOL</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-ADC-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-ADC-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="@item.ADC_TWITCH">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-ADC-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="@item.ADC_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.ADC"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Support</div>
+                                <input class="support-role" name="[@(item.ID - 1)].SUPPORT" type="hidden" value="@item.SUPPORT">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@item.SUPPORT_RANK</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Master</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Support" data-team="@(item.ID)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Support" data-team="@(item.ID)">@item.SUPPORT_LOL</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Support-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Support-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="@item.SUPPORT_TWITCH">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Support-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="@item.SUPPORT_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.SUPPORT"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 1</div>
+                                <input class="suplente1-role" name="[@(item.ID - 1)].SUPLENTE_1" type="hidden" value="@item.SUPLENTE_1">
+                                <input class="set-role" name="[@(item.ID - 1)].SUPLENTE_1_ROLE" type="hidden" value="@(!string.IsNullOrEmpty(item.SUPLENTE_1_ROLE) ? item.SUPLENTE_1_ROLE : null)">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@(!string.IsNullOrEmpty(item.SUPLENTE_1_RANK) ? item.SUPLENTE_1_RANK : "Rank*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">@(!string.IsNullOrEmpty(item.SUPLENTE_1_ROLE) ? item.SUPLENTE_1_ROLE : "Role*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(item.ID)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(item.ID)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(item.ID)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(item.ID)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(item.ID)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(item.ID)">@(!string.IsNullOrEmpty(item.SUPLENTE_1_LOL) ? item.SUPLENTE_1_LOL : "Nick do LoL*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente1-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="@item.SUPLENTE_1_TWITCH">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente1-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="@item.SUPLENTE_1_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.SUPLENTE_1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 2</div>
+                                <input class="suplente2-role" name="[@(item.ID - 1)].SUPLENTE_2" type="hidden" value="@item.SUPLENTE_2">
+                                <input class="set-role" name="[@(item.ID - 1)].SUPLENTE_2_ROLE" type="hidden" value="@(!string.IsNullOrEmpty(item.SUPLENTE_2_ROLE) ? item.SUPLENTE_2_ROLE : null)">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@(!string.IsNullOrEmpty(item.SUPLENTE_2_RANK) ? item.SUPLENTE_2_RANK : "Rank*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">@(!string.IsNullOrEmpty(item.SUPLENTE_2_ROLE) ? item.SUPLENTE_2_ROLE : "Role*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(item.ID)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(item.ID)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(item.ID)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(item.ID)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(item.ID)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(item.ID)">@(!string.IsNullOrEmpty(item.SUPLENTE_2_LOL) ? item.SUPLENTE_2_LOL : "Nick do LoL*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente2-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="@item.SUPLENTE_2_TWITCH">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente2-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="@item.SUPLENTE_2_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.SUPLENTE_2"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 3</div>
+                                <input class="suplente3-role" name="[@(item.ID - 1)].SUPLENTE_3" type="hidden" value="@item.SUPLENTE_3">
+                                <input class="set-role" name="[@(item.ID - 1)].SUPLENTE_3_ROLE" type="hidden" value="@(!string.IsNullOrEmpty(item.SUPLENTE_3_ROLE) ? item.SUPLENTE_3_ROLE : null)">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">@(!string.IsNullOrEmpty(item.SUPLENTE_3_RANK) ? item.SUPLENTE_3_RANK : "Rank*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(item.ID)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">@(!string.IsNullOrEmpty(item.SUPLENTE_3_ROLE) ? item.SUPLENTE_3_ROLE : "Role*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(item.ID)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(item.ID)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(item.ID)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(item.ID)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(item.ID)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(item.ID)">@(!string.IsNullOrEmpty(item.SUPLENTE_3_LOL) ? item.SUPLENTE_3_LOL : "Nick do LoL*")</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(item.ID) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente3-@(item.ID)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="@item.SUPLENTE_3_TWITCH">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente3-@(item.ID)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="@item.SUPLENTE_3_DISCORD">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove="@item.SUPLENTE_3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (item.ID != 8)
+                    {
+                        <hr class="hr-team">
+                    }
+                }
+            }
+            else
+            {
+                @for (int i = 1; i <= 8; i++)
+                {
+                    <input name="[@(i - 1)].TEAM" type="hidden" value="@(i)">
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="team-number">@(i)ª Equipa</h5>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Equipa</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-8">
+                                    <p class="label-form">Nome da Equipa*</p>
+                                    <input type="text" name="[@(i - 1)].NAME" class="input-form" maxlength="300" placeholder="Nome da Equipa*" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Tag da Equipa*</p>
+                                    <input type="text" name="[@(i - 1)].TAG" class="input-form" maxlength="5" placeholder="Tag da Equipa*" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Top Laner</div>
+                                <input class="top-role" name="[@(i - 1)].TOP" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Master</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Top" data-team="@(i)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Top" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Top-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Top-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Top-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Jungler</div>
+                                <input class="jungler-role" name="[@(i - 1)].JUNGLER" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Master</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Jungler" data-team="@(i)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Jungler" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Jungler-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Jungler-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Jungler-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Mid</div>
+                                <input class="mid-role" name="[@(i - 1)].MID" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Master</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Mid" data-team="@(i)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Mid" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Mid-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Mid-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Mid-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">ADC</div>
+                                <input class="adc-role" name="[@(i - 1)].ADC" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Iron</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Silver</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Gold</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Master</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="ADC" data-team="@(i)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="ADC" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-ADC-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-ADC-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-ADC-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Support</div>
+                                <input class="support-role" name="[@(i - 1)].SUPPORT" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Iron</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Bronze</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Silver</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Gold</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Platinum</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Emerald</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Diamond</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Master</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Grandmaster</a>
+                                            <a data-role="Support" data-team="@(i)" class="option-form option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol" data-select="lol" data-role="Support" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-Support-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick da Twitch</p>
+                                    <input type="text" id="twitch-Support-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch" value="">
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do Discord</p>
+                                    <input type="text" id="discord-Support-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 1</div>
+                                <input name="[@(i - 1)].SUPLENTE_1" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">Role*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(i)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(i)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(i)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(i)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(i)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente1-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente1-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 2</div>
+                                <input name="[@(i - 1)].SUPLENTE_2" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">Role*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(i)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(i)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(i)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(i)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(i)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente2-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente2-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-role">
+                            <div class="row title-role">
+                                <div class="col-12">Suplente 3</div>
+                                <input name="[@(i - 1)].SUPLENTE_3" type="hidden">
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <p class="label-form">Rank*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-rank" data-select="rank">Rank*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-rank d-none">
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Iron</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Bronze</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Silver</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Gold</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Platinum</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Emerald</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Diamond</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Master</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Grandmaster</a>
+                                            <a data-team="@(i)" class="option-form rank-suplente option-rank">Challenger</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Role*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-role" data-select="role">Role*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-role d-none">
+                                            <a data-input="role" data-role="Top" data-team="@(i)" class="option-form option-role">Top</a>
+                                            <a data-input="role" data-role="Jungler" data-team="@(i)" class="option-form option-role">Jungler</a>
+                                            <a data-input="role" data-role="Mid" data-team="@(i)" class="option-form option-role">Mid</a>
+                                            <a data-input="role" data-role="ADC" data-team="@(i)" class="option-form option-role">ADC</a>
+                                            <a data-input="role" data-role="Support" data-team="@(i)" class="option-form option-role">Support</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <p class="label-form">Nick do LoL*</p>
+                                    <div class="div-label-form position-relative">
+                                        <a class="select-form select-lol suplente-lol" data-select="lol" data-team="@(i)">Nick do LoL*</a>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                        <div class="options-form options-lol options-fill-@(i) d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick da Twitch*</p>
+                                    <input type="text" id="twitch-suplente3-@(i)" class="input-form no-select twitch-input" placeholder="Nick da Twitch*" value="">
+                                </div>
+                                <div class="col-2">
+                                    <p class="label-form">Nick do Discord*</p>
+                                    <input type="text" id="discord-suplente3-@(i)" class="input-form no-select discord-input" placeholder="Nick do Discord*" value="">
+                                </div>
+                                <div class="col-1 align-content-end">
+                                    <i class="fa-solid fa-xmark remover-role" data-remove=""></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (i != 8)
+                    {
+                        <hr class="hr-team">
+                    }
+                }
+            }
+            <div class="row m-0" id="insertTeams"></div>
+            <div class="row">
+                <div class="col-12">
+                    <button class="btn btn-submit btn-teams" type="submit">GRAVAR</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/js/Home/teambuilder.js" type="text/javascript" asp-append-version="true"></script>
